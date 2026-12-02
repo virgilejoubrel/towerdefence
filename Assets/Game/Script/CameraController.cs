@@ -41,7 +41,7 @@ public class CameraController : MonoBehaviour
             if (mousePosition.x >= Screen.width - edgeSize) direction.x += 1f;
         }
         
-        Vector3 position = transform.position + direction.normalized * moveSpeed * Time.unscaledDeltaTime;
+        Vector3 position = transform.position + direction.normalized * (moveSpeed * Time.unscaledDeltaTime);
         
         float scroll = mouse.scroll.ReadValue().y;
         if (scroll > 0f) position.y -= zoomSpeed;

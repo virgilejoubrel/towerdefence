@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class turretsupport : MonoBehaviour
+public class TurretSupport : MonoBehaviour
 {
     [SerializeField] private Color hoverColor = Color.yellow;
     [SerializeField] private Color pressedColor = Color.red;

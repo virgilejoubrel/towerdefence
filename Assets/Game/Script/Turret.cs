@@ -8,7 +8,7 @@ public class Turret : MonoBehaviour
     [SerializeField] private float angleOffset = 0f;
 
     private TurretData data;
-    private enemy target;
+    private Enemy target;
     private float fireCountown = 0f;
 
     public void Init(TurretData newData)
@@ -19,21 +19,22 @@ public class Turret : MonoBehaviour
     private void Update()
     {
         if (data == null) return;
-        
+
         FindTarget();
 
         if (target == null) return;
         {
             Aim();
-            
+
             fireCountown -= Time.deltaTime;
-            if (fireCountown) <= 0f)
+            if (fireCountown <= 0f)
             {
                 Shoot();
                 fireCountown = 1f / data.GetFireRate();
             }
         }
-    
+    }
+
     private void FindTarget()
     {
         target = null;
@@ -42,7 +43,7 @@ public class Turret : MonoBehaviour
 
         foreach (Collider col in colliders)
         {
-            enemy enemy = col.GetComponent<enemy>();
+            Enemy enemy = col.GetComponent<Enemy>();
             if (enemy != null)
             {
                 target = enemy;
@@ -59,12 +60,12 @@ public class Turret : MonoBehaviour
         direction.y = 0f;
             
         Quaternion lookRotation = Quaternion.LookRotation(direction) * Quaternion.Euler(0, angleOffset, 0);
-        head.rotation = Quaternion.Lerp(head.rotation, targetRotation, turnSpeed * Time.deltaTime);
+        head.rotation = Quaternion.Lerp(head.rotation, lookRotation, turnSpeed * Time.deltaTime);
     }
 
     private void Shoot()
     {
-        if (data.GetProjectilePrefab() = null)
+        if (data.GetProjectilePrefab() == null)
         {
             target.TakeDamage(data.GetDamage());
             return;

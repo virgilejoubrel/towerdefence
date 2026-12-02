@@ -39,7 +39,7 @@ public class UIManager : MonoBehaviour
         if (waveManager.IsWaiting())
         {
             // Mathf.Ceil arrondit au-dessus : 4.2 -> 5
-            timerText.text = "Prochaine vague : " + Mathf.Ceil(waveManager.GetCountdown()) + " s";
+            timerText.text = "Prochaine vague : " + Mathf.Ceil(waveManager.GetCountDown()) + " s";
         }
         else
         {

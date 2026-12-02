@@ -115,7 +115,7 @@ public class WaveManager : MonoBehaviour
     {
         Transform start = waypoints.GetPoint(0);
         GameObject enemyObj = Instantiate(prefab, start.position, start.rotation);
-        enemy enemy = enemyObj.GetComponent<enemy>();
+        Enemy enemy = enemyObj.GetComponent<Enemy>();
         enemy.Init(gameManager, this, waypoints);
     
         _enemiesAlive++;

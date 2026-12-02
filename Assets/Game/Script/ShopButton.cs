@@ -27,7 +27,7 @@ public class ShopButton : MonoBehaviour
         background.color = data.GetButtonColor();
 
 
-        button.onClick.AddListener(OnButtonClick);
+        button.onClick.AddListener(OnClick);
     }
 
     private void OnClick()
